@@ -1,0 +1,11 @@
+{
+  "name": "Winona’s Little Food Explorer",
+  "short_name": "Food Explorer",
+  "description": "Offline family food encyclopedia, preparation reference and feeding journal (research edition; not medical advice).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf5e9",
+  "theme_color": "#607653",
+  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+}
