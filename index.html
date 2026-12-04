@@ -3007,7 +3007,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
  */
 (function (root) {
   'use strict';
-  const PAGE = 500;
+  const PAGE = 500;      // rows per download page
+  const PUSH_PAGE = 100; // ops per upload (their ids go in the confirming query's URL)
   function err(e) { return e && e.message ? e.message : String(e); }
 
   function create(opts) {
@@ -3032,8 +3033,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       const ops = FE.pendingOps(state).filter((o) => o.status === 'pending' || o.status === 'error');
       if (!ops.length) return { state, sent: 0, acked: 0, failed: 0 };
       const acked = {}, failed = {};
-      for (let i = 0; i < ops.length; i += PAGE) {
-        const batch = ops.slice(i, i + PAGE);
+      for (let i = 0; i < ops.length; i += PUSH_PAGE) {
+        const batch = ops.slice(i, i + PUSH_PAGE);
         const rows = batch.map((o) => {
           const op = Object.assign({}, o); delete op.status; delete op.attempts; delete op.last_error; delete op.next_retry_at; delete op.synced_at; delete op.server_revision;
           return { household_id: o.household_id, op_id: o.op_id, entity_type: o.entity_type, entity_id: o.entity_id, created_at: o.created_at, op };
